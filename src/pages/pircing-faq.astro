@@ -1,0 +1,147 @@
+---
+import PhotoGallery from "../components/PhotoGallery.astro";
+
+const faqs = [
+  {
+    question: "How much does stump grinding cost in Ontario?",
+    answer:
+      "Stump grinding prices vary by stump diameter, number of stumps, access, soil conditions, and required grinding depth. There is no single Ontario-wide rate. A photo with the approximate diameter and a description of access lets us provide a clear, location-specific estimate.",
+  },
+  {
+    question: "How deep do you grind?",
+    answer:
+      "Most residential stumps are ground below the surrounding grade, typically far enough that the area can be filled and restored. The final depth depends on your plans for the space, such as replanting grass or installing a garden. We confirm the required depth before work starts.",
+  },
+  {
+    question: "Do I need Ontario One Call locates?",
+    answer:
+      "If there is any chance that buried utilities are near the stump, you should request Ontario One Call locates before grinding. Ontario One Call provides free underground utility locates, helping identify the locations of participating utility lines so the work can proceed more safely. We will discuss site-specific utility concerns before starting.",
+  },
+];
+---
+
+<!doctype html>
+<html lang="en-CA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta
+      name="description"
+      content="Answers about stump grinding costs, grinding depth, and free Ontario One Call underground utility locates."
+    />
+    <title>Stump Grinding Pricing FAQ | Grand River Stump Removal</title>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/">Grand River Stump Removal</a>
+      <a class="phone" href="tel:6395600100">Call or Text: 639-560-0100</a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="eyebrow">Stump grinding answers</p>
+        <h1>Pricing &amp; Service FAQ</h1>
+        <p>Important information about cost, grinding depth, and underground utility safety.</p>
+      </section>
+
+      <section class="faq-list" aria-label="Frequently asked questions">
+        {faqs.map((faq) => (
+          <article>
+            <h2>{faq.question}</h2>
+            <p>{faq.answer}</p>
+          </article>
+        ))}
+
+        <PhotoGallery />
+
+        <aside class="cta">
+          <h2>Get an estimate for your stump</h2>
+          <p>Text a photo and approximate stump diameter to 639-560-0100, or use our quote form.</p>
+          <a href="/#estimate">Request a free estimate</a>
+        </aside>
+      </section>
+    </main>
+
+    <footer>
+      <p>&copy; 2026 Grand River Stump Removal. Serving Ontario communities.</p>
+      <nav aria-label="Footer navigation">
+        <a href="/">Home</a>
+        <a href="/stump-griding-paris-on">Paris</a>
+        <a href="/stump-griding-brantford">Brantford</a>
+        <a href="/privacy">Privacy</a>
+      </nav>
+    </footer>
+  </body>
+</html>
+
+<style>
+  :global(*) { box-sizing: border-box; }
+  :global(body) {
+    margin: 0;
+    color: #26342e;
+    background: #f7faf8;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.6;
+  }
+  :global(a) { color: #246b45; }
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem max(1rem, calc((100% - 1100px) / 2));
+    color: white;
+    background: #173d2b;
+  }
+  .brand { color: white; font-weight: 800; text-decoration: none; }
+  .phone { color: #b8efcf; font-weight: 700; text-decoration: none; }
+  .hero {
+    padding: 4.5rem 1.25rem;
+    text-align: center;
+    color: white;
+    background: linear-gradient(120deg, #173d2b, #2d6a4f);
+  }
+  .hero h1 { margin: 0.25rem auto 1rem; font-size: clamp(2.2rem, 6vw, 4rem); line-height: 1.1; }
+  .hero p { max-width: 720px; margin: 0 auto; color: #e2f7ea; font-size: 1.1rem; }
+  .eyebrow { font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; }
+  .faq-list { max-width: 850px; margin: 3.5rem auto; padding: 0 1.25rem; }
+  article {
+    margin-bottom: 1.25rem;
+    padding: 1.5rem;
+    border-left: 5px solid #52b788;
+    background: white;
+    box-shadow: 0 8px 20px rgba(23, 61, 43, 0.07);
+  }
+  article h2 { margin-top: 0; color: #173d2b; line-height: 1.25; }
+  article p { margin-bottom: 0; }
+  .cta {
+    margin-top: 2.5rem;
+    padding: 1.75rem;
+    text-align: center;
+    border-radius: 8px;
+    color: white;
+    background: #173d2b;
+  }
+  .cta h2 { margin-top: 0; }
+  .cta a {
+    display: inline-block;
+    padding: 0.75rem 1.1rem;
+    border-radius: 4px;
+    color: #173d2b;
+    background: #b8efcf;
+    font-weight: 800;
+    text-decoration: none;
+  }
+  footer {
+    padding: 2rem 1.25rem;
+    text-align: center;
+    color: #d8f3dc;
+    background: #112211;
+  }
+  footer a { margin: 0 0.45rem; color: #d8f3dc; }
+  @media (max-width: 760px) {
+    header { flex-direction: column; text-align: center; }
+    .hero { padding: 3.5rem 1rem; }
+  }
+</style>
