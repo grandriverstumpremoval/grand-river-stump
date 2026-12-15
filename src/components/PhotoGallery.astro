@@ -1,0 +1,83 @@
+---
+const beforeImage =
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/2023-05-12_08_18_08_A_stump_grinder_being_used_to_grind_up_a_Red_Maple_stump_along_Aquetong_Lane_in_the_Mountainview_section_of_Ewing_Township%2C_Mercer_County%2C_New_Jersey.jpg/1280px-thumbnail.jpg";
+const afterImage =
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/2023-05-12_08_37_56_A_stump_grinder_being_used_to_grind_up_a_Red_Maple_stump_along_Aquetong_Lane_in_the_Mountainview_section_of_Ewing_Township%2C_Mercer_County%2C_New_Jersey.jpg/1280px-thumbnail.jpg";
+---
+
+<section class="photo-gallery" aria-labelledby="photo-gallery-title">
+  <h2 id="photo-gallery-title">Real stump-grinding results</h2>
+  <p>
+    These illustrative photos show a real stump before and after grinding. They are not
+    presented as local project photos.
+  </p>
+  <div class="photos">
+    <figure>
+      <img
+        src={beforeImage}
+        alt="A Red Maple stump before stump grinding"
+        width="1280"
+        height="960"
+        loading="lazy"
+      />
+      <figcaption>Before grinding</figcaption>
+    </figure>
+    <figure>
+      <img
+        src={afterImage}
+        alt="The same Red Maple stump area after stump grinding"
+        width="1280"
+        height="960"
+        loading="lazy"
+      />
+      <figcaption>After grinding</figcaption>
+    </figure>
+  </div>
+  <p class="attribution">
+    Photos by
+    <a href="https://commons.wikimedia.org/wiki/User:Famartin">Famartin</a>,
+    licensed under
+    <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
+    <a href="https://commons.wikimedia.org/wiki/File:2023-05-12_08_18_08_A_stump_grinder_being_used_to_grind_up_a_Red_Maple_stump_along_Aquetong_Lane_in_the_Mountainview_section_of_Ewing_Township,_Mercer_County,_New_Jersey.jpg">Before source</a>
+    /
+    <a href="https://commons.wikimedia.org/wiki/File:2023-05-12_08_37_56_A_stump_grinder_being_used_to_grind_up_a_Red_Maple_stump_along_Aquetong_Lane_in_the_Mountainview_section_of_Ewing_Township,_Mercer_County,_New_Jersey.jpg">After source</a>.
+  </p>
+</section>
+
+<style>
+  .photo-gallery {
+    margin-top: 2.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid #d8e3dc;
+  }
+  .photos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  figure {
+    margin: 0;
+    overflow: hidden;
+    border-radius: 8px;
+    background: #eaf6ef;
+  }
+  img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+  figcaption {
+    padding: 0.65rem;
+    color: #173d2b;
+    font-weight: 800;
+    text-align: center;
+  }
+  .attribution {
+    color: #607069;
+    font-size: 0.75rem;
+  }
+  @media (max-width: 620px) {
+    .photos { grid-template-columns: 1fr; }
+  }
+</style>

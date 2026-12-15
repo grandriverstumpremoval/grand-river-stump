@@ -1,0 +1,210 @@
+---
+import PhotoGallery from "./PhotoGallery.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  location: string;
+  intro: string;
+  neighborhoods: string[];
+  localNotes: string[];
+}
+
+const { title, description, location, intro, neighborhoods, localNotes } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en-CA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="description" content={description} />
+    <title>{title} | Grand River Stump Removal</title>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/">Grand River Stump Removal</a>
+      <a class="phone" href="tel:6395600100">Call or Text: 639-560-0100</a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="eyebrow">Local stump grinding in {location}</p>
+        <h1>{title}</h1>
+        <p>{intro}</p>
+        <a class="button" href="#estimate">Get a free estimate</a>
+      </section>
+
+      <div class="content">
+        <section>
+          <h2>Compact stump grinding for {location} properties</h2>
+          <p>
+            We use compact, residential-friendly equipment that can access typical side yards and
+            backyards without the disruption of large commercial machinery. Each stump is ground
+            below the surrounding grade so the area can be filled, replanted, or restored.
+          </p>
+
+          <h2>Areas we serve in {location}</h2>
+          <ul>
+            {neighborhoods.map((neighborhood) => <li>{neighborhood}</li>)}
+          </ul>
+
+          <h2>What to expect</h2>
+          <ul class="checks">
+            {localNotes.map((note) => <li>{note}</li>)}
+            <li>Clear pricing based on stump size, quantity, access, and grinding depth.</li>
+            <li>Free Ontario One Call underground utility locates when required before work begins.</li>
+          </ul>
+
+          <div class="callout">
+            <h2>Planning a project?</h2>
+            <p>
+              Send a photo and the approximate stump diameter by text to
+              <a href="tel:6395600100">639-560-0100</a>. We can assess access and
+              provide a straightforward quote.
+            </p>
+          </div>
+
+          <PhotoGallery />
+        </section>
+
+        <aside id="estimate" class="form-card">
+          <h2>Request your free estimate</h2>
+          <p>Tell us where the stump is and its approximate size.</p>
+          <form name="town-stump-leads" method="POST" data-netlify="true" action="/success/">
+            <input type="hidden" name="service-area" value={location} />
+            <label for="name">Your name</label>
+            <input id="name" name="name" type="text" required />
+            <label for="phone">Phone number</label>
+            <input id="phone" name="phone" type="tel" required />
+            <label for="address">Property area</label>
+            <input id="address" name="address" type="text" required placeholder={`e.g., ${location}`} />
+            <label for="size">Approximate stump diameter</label>
+            <select id="size" name="stump-size" required>
+              <option value="">Select size</option>
+              <option value="small">Under 12 inches</option>
+              <option value="medium">12 to 24 inches</option>
+              <option value="large">Over 24 inches</option>
+            </select>
+            <button type="submit">Request my quote</button>
+          </form>
+          <p class="privacy">
+            Your details are used only to arrange an estimate. See our
+            <a href="/privacy">privacy policy</a>.
+          </p>
+        </aside>
+      </div>
+    </main>
+
+    <footer>
+      <p>&copy; 2026 Grand River Stump Removal. Serving Paris, Brantford, and Brant County.</p>
+      <nav aria-label="Footer navigation">
+        <a href="/">Home</a>
+        <a href="/pircing-faq">Pricing FAQ</a>
+        <a href="/privacy">Privacy</a>
+      </nav>
+    </footer>
+  </body>
+</html>
+
+<style>
+  :global(*) { box-sizing: border-box; }
+  :global(body) {
+    margin: 0;
+    color: #26342e;
+    background: #f7faf8;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.6;
+  }
+  :global(a) { color: #246b45; }
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem max(1rem, calc((100% - 1100px) / 2));
+    color: white;
+    background: #173d2b;
+  }
+  .brand { color: white; font-weight: 800; text-decoration: none; }
+  .phone { color: #b8efcf; font-weight: 700; text-decoration: none; }
+  .hero {
+    padding: 5rem 1.25rem;
+    text-align: center;
+    color: white;
+    background: linear-gradient(120deg, #173d2b, #2d6a4f);
+  }
+  .hero h1 { margin: 0.25rem auto 1rem; max-width: 850px; font-size: clamp(2.2rem, 6vw, 4rem); line-height: 1.1; }
+  .hero p { max-width: 720px; margin: 0 auto 1.5rem; color: #e2f7ea; font-size: 1.1rem; }
+  .eyebrow { font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; }
+  .button {
+    display: inline-block;
+    padding: 0.85rem 1.25rem;
+    border-radius: 6px;
+    color: #173d2b;
+    background: #b8efcf;
+    font-weight: 800;
+    text-decoration: none;
+  }
+  .content {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(280px, 0.75fr);
+    gap: 3rem;
+    max-width: 1100px;
+    margin: 3.5rem auto;
+    padding: 0 1.25rem;
+  }
+  h2 { color: #173d2b; line-height: 1.25; }
+  .checks { padding-left: 1.25rem; }
+  .checks li { margin-bottom: 0.75rem; }
+  .callout {
+    margin-top: 2.5rem;
+    padding: 1.25rem 1.5rem;
+    border-left: 5px solid #52b788;
+    background: #eaf6ef;
+  }
+  .callout h2 { margin-top: 0; }
+  .form-card {
+    align-self: start;
+    padding: 1.5rem;
+    border-top: 6px solid #2d6a4f;
+    border-radius: 8px;
+    background: white;
+    box-shadow: 0 12px 30px rgba(23, 61, 43, 0.1);
+  }
+  form { display: grid; gap: 0.45rem; }
+  label { margin-top: 0.65rem; font-weight: 700; }
+  input, select {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #bcc9c1;
+    border-radius: 4px;
+    background: white;
+    font: inherit;
+  }
+  button {
+    margin-top: 1rem;
+    padding: 0.85rem;
+    border: 0;
+    border-radius: 4px;
+    color: white;
+    background: #2d6a4f;
+    font: inherit;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .privacy { color: #607069; font-size: 0.78rem; }
+  footer {
+    padding: 2rem 1.25rem;
+    text-align: center;
+    color: #d8f3dc;
+    background: #112211;
+  }
+  footer a { margin: 0 0.45rem; color: #d8f3dc; }
+  @media (max-width: 760px) {
+    header { flex-direction: column; text-align: center; }
+    .hero { padding: 3.5rem 1rem; }
+    .content { grid-template-columns: 1fr; gap: 2rem; margin: 2.5rem auto; }
+  }
+</style>
