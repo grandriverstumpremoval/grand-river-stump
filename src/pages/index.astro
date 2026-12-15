@@ -43,7 +43,59 @@
 		border-bottom: 3px solid #52b788;
 	}
 	@media (min-width: 600px) {
-		header { flex-direction: row; justify-content: space-between; padding: 1rem 2rem; }
+		header { padding: 1rem 2rem; }
+	}
+
+	.header-nav {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		flex-wrap: wrap;
+		gap: 0.5rem 1rem;
+		width: 100%;
+	}
+	.header-nav a {
+		color: #d8f3dc;
+		font-size: 0.9rem;
+		font-weight: 700;
+		text-decoration: none;
+	}
+	.header-nav a:hover,
+	.header-nav a:focus-visible { text-decoration: underline; }
+	.phone-menu {
+		position: relative;
+	}
+	.phone-menu summary {
+		color: #52b788;
+		font-size: 1.1rem;
+		font-weight: bold;
+		cursor: pointer;
+		list-style: none;
+		padding: 6px 12px;
+		border: 1px dashed #52b788;
+		border-radius: 4px;
+		background: rgba(82, 183, 136, 0.05);
+	}
+	.phone-menu summary::-webkit-details-marker { display: none; }
+	.phone-menu summary::after { content: " ▾"; }
+	.phone-menu[open] summary::after { content: " ▴"; }
+	.phone-popover {
+		position: absolute;
+		right: 0;
+		z-index: 10;
+		width: max-content;
+		max-width: 90vw;
+		margin-top: 0.5rem;
+		padding: 0.75rem 1rem;
+		border-radius: 6px;
+		color: #173d2b;
+		background: white;
+		box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+	}
+	.phone-popover a {
+		color: #1b4332;
+		font-weight: 800;
+		text-decoration: none;
 	}
 	
 	.logo-wrapper { display: flex; align-items: center; gap: 10px; }
@@ -81,12 +133,11 @@
 			justify-content: center !important;
 			gap: 10px !important;
 		}
-		header a[href^="mailto:"],
-		header a[href^="tel:"] {
-			width: 100%;
-			justify-content: center;
-			text-align: center;
-		}
+		.header-nav { gap: 0.65rem; }
+		.header-nav a { font-size: 0.82rem; }
+		.phone-menu { width: 100%; }
+		.phone-menu summary { width: 100%; text-align: center; }
+		.phone-popover { right: 50%; transform: translateX(50%); }
 		.hero {
 			padding: 2.25rem 0.9rem;
 		}
@@ -226,18 +277,18 @@
     <img class="logo-img" src="/logo.png" alt="Grand River Stump Removal Logo" />
     <span class="logo-text">Grand River Stump Removal</span>
   </div>
-  <div style="display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 12px; flex-wrap: wrap;">
-    <a href="mailto:grandriverstumpremoval@yahoo.com" style="color: #d8f3dc; text-decoration: underline; font-weight: 600; font-size: 0.95rem; order: 1;">
-      ✉️ grandriverstumpremoval@yahoo.com
-    </a>
-    <span style="color: #d8f3dc; font-weight: 700; font-size: 0.95rem; letter-spacing: 0.02em; order: 2; text-align: center; flex: 1; min-width: 180px;">
-      🍁 Canadian Family-Owned
-    </span>
-    <a href="tel:6395600100" class="phone-link" style="color: #52b788; text-decoration: none; font-weight: bold; font-size: 1.1rem; display: flex; align-items: center; gap: 8px; order: 3;">
-      <span>📞</span>
-      <span class="phone-text" style="border-bottom: 1px dashed #52b788;">Call or Text: 639-560-0100</span>
-    </a>
-  </div>
+  <nav class="header-nav" aria-label="Main navigation">
+    <a href="/stump-griding-paris-on">Paris Stump Grinding</a>
+    <a href="/stump-griding-paris-st.george">Paris &amp; St. George</a>
+    <a href="/stump-griding-brantford">Brantford Stump Grinding</a>
+    <a href="/pircing-faq">Pricing FAQ</a>
+    <details class="phone-menu">
+      <summary>Call or Text</summary>
+      <div class="phone-popover">
+        <a href="tel:6395600100">📞 639-560-0100</a>
+      </div>
+    </details>
+  </nav>
 </header>
 
     <section class="hero">
@@ -375,6 +426,7 @@
 
     <footer>
       <p>&copy; 2026 Grand River Stump Removal. Operating in Ontario, Canada.</p>
+      <p>🍁 Canadian Family-Owned</p>
 	  <!-- Clean contact footer link layout -->
   	  <p style="margin: 0.5rem 0;">Contact: <a
 	  href="mailto:grandriverstumpremoval@yahoo.com">grandriverstumpremoval@yahoo.com</a></p>

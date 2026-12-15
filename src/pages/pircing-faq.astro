@@ -35,7 +35,18 @@ const faqs = [
   <body>
     <header>
       <a class="brand" href="/">Grand River Stump Removal</a>
-      <a class="phone" href="tel:6395600100">Call or Text: 639-560-0100</a>
+      <nav aria-label="Main navigation">
+        <a href="/stump-griding-paris-on">Paris Stump Grinding</a>
+        <a href="/stump-griding-paris-st.george">Paris &amp; St. George</a>
+        <a href="/stump-griding-brantford">Brantford Stump Grinding</a>
+        <a href="/pircing-faq">Pricing FAQ</a>
+        <details class="phone-menu">
+          <summary>Call or Text</summary>
+          <div class="phone-popover">
+            <a href="tel:6395600100">📞 639-560-0100</a>
+          </div>
+        </details>
+      </nav>
     </header>
 
     <main>
@@ -65,6 +76,8 @@ const faqs = [
 
     <footer>
       <p>&copy; 2026 Grand River Stump Removal. Serving Ontario communities.</p>
+      <p>🍁 Canadian Family-Owned</p>
+      <p><a href="mailto:grandriverstumpremoval@yahoo.com">grandriverstumpremoval@yahoo.com</a></p>
       <nav aria-label="Footer navigation">
         <a href="/">Home</a>
         <a href="/stump-griding-paris-on">Paris</a>
@@ -95,7 +108,36 @@ const faqs = [
     background: #173d2b;
   }
   .brand { color: white; font-weight: 800; text-decoration: none; }
-  .phone { color: #b8efcf; font-weight: 700; text-decoration: none; }
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.65rem 1rem;
+  }
+  nav > a { color: #d8f3dc; font-weight: 700; text-decoration: none; }
+  .phone-menu { position: relative; }
+  .phone-menu summary {
+    color: #b8efcf;
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+  }
+  .phone-menu summary::-webkit-details-marker { display: none; }
+  .phone-menu summary::after { content: " ▾"; }
+  .phone-menu[open] summary::after { content: " ▴"; }
+  .phone-popover {
+    position: absolute;
+    right: 0;
+    z-index: 10;
+    width: max-content;
+    margin-top: 0.5rem;
+    padding: 0.75rem 1rem;
+    border-radius: 6px;
+    background: white;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+  }
+  .phone-popover a { color: #173d2b; font-weight: 800; text-decoration: none; }
   .hero {
     padding: 4.5rem 1.25rem;
     text-align: center;
@@ -142,6 +184,10 @@ const faqs = [
   footer a { margin: 0 0.45rem; color: #d8f3dc; }
   @media (max-width: 760px) {
     header { flex-direction: column; text-align: center; }
+    nav { gap: 0.65rem; }
+    nav > a { font-size: 0.82rem; }
+    .phone-menu { width: 100%; }
+    .phone-popover { right: 50%; transform: translateX(50%); }
     .hero { padding: 3.5rem 1rem; }
   }
 </style>
